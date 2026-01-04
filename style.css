@@ -1,0 +1,110 @@
+:root {
+    --primary: #008080;      /* Verde Azulado */
+    --secondary-bg: #F0F0F0; /* Gris Claro */
+    --accent-blue: #ADD8E6;  /* Azul Apagado */
+    --accent-orange: #FFA500;/* Naranja CTA */
+    --danger: #d9534f;
+    --white: #ffffff;
+    --text: #333333;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-color: var(--secondary-bg);
+    margin: 0;
+    color: var(--text);
+}
+
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#total-banner {
+    background-color: var(--accent-orange);
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-top: 0;
+    border-bottom: 2px solid var(--accent-blue);
+    padding-bottom: 10px;
+}
+
+/* Formulario */
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Botones */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+button:active { transform: scale(0.98); }
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-accent { background: var(--accent-orange); color: white; margin-bottom: 10px; }
+.btn-danger { background: #eee; color: var(--danger); }
+
+/* Tabla */
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--accent-blue); color: var(--primary); padding: 12px; text-align: left; }
+td { padding: 12px; border-bottom: 1px solid #eee; }
+
+.delete-btn {
+    background: none;
+    color: var(--danger);
+    width: auto;
+    font-size: 1.2rem;
+    padding: 0;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .main-container { grid-template-columns: 1fr; }
+}

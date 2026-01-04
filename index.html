@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#008080">
+<meta name="apple-mobile-web-app-capable" content="yes">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos Profesionales</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librerías Externas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Sistema de Control de Gastos</h1>
+            <div id="total-banner">Total: <span id="total-amount">0.00</span>€</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Columna Izquierda: Formulario -->
+        <aside class="sidebar">
+            <div class="card">
+                <h2>Registrar Gasto</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="category" required>
+                            <option value="Hoteles">Hoteles</option>
+                            <option value="Gasoil">Gasoil</option>
+                            <option value="Comidas">Comidas</option>
+                            <option value="Cafetería">Cafetería</option>
+                            <option value="Parking">Parking</option>
+                            <option value="Salones">Salones</option>
+                            <option value="Varios">Varios</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Concepto</label>
+                        <input type="text" id="description" placeholder="Ej: Cena cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Importe (€)</label>
+                        <input type="number" step="0.01" id="amount" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Añadir Gasto</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Acciones</h2>
+                <div class="action-buttons">
+                    <button id="export-pdf" class="btn-accent">Exportar a PDF</button>
+                    <button id="clear-all" class="btn-danger">Borrar Todo</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Columna Derecha: Gráficos y Tabla -->
+        <main class="content">
+            <div class="card chart-container">
+                <h2>Análisis Visual</h2>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="card table-container">
+                <h2>Historial</h2>
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Categoría</th>
+                            <th>Concepto</th>
+                            <th>Importe</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-list">
+                        <!-- Los datos se inyectan aquí con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
